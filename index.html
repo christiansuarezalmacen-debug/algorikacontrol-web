@@ -8,17 +8,31 @@
 <link rel="icon" href="logo.jpg">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{font-family:'Segoe UI',Arial,sans-serif;background:#050510;color:#e8eaf6;overflow-x:hidden}
 .glow{position:fixed;width:600px;height:600px;border-radius:50%;filter:blur(140px);opacity:.35;z-index:0}
 .g1{background:#3b4bdb;top:-200px;left:-150px}
 .g2{background:#00d4ff;bottom:-250px;right:-150px;opacity:.22}
 .wrap{position:relative;z-index:1}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 28px;background:rgba(5,5,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(143,162,255,.2)}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:800;font-size:18px}
+.brand img{width:44px;height:44px;object-fit:cover;border-radius:12px}
+.menu{display:flex;gap:26px;align-items:center;list-style:none}
+.menu a{color:#c6cbe8;text-decoration:none;font-size:15px}
+.menu a:hover{color:#00d4ff}
+.drop{position:relative}
+.drop>span{color:#c6cbe8;cursor:pointer;font-size:15px}
+.drop ul{display:none;position:absolute;top:130%;left:0;min-width:230px;list-style:none;background:#0d1028;border:1px solid rgba(0,212,255,.35);border-radius:14px;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.drop:hover ul{display:block}
+.drop ul a{display:block;padding:10px 12px;border-radius:9px}
+.drop ul a:hover{background:rgba(59,75,219,.25)}
+.nav-btn{background:linear-gradient(90deg,#3b4bdb,#00a8cc);color:#fff!important;padding:10px 22px;border-radius:50px;font-weight:700}
 header{text-align:center;padding:70px 20px 70px}
 .logo-img{width:300px;max-width:82%;border-radius:28px;box-shadow:0 0 60px rgba(59,75,219,.55);margin-bottom:34px}
 h1{font-size:clamp(44px,8vw,78px);font-weight:800;line-height:1.05;background:linear-gradient(90deg,#fff,#8fa2ff,#00d4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 header p{margin:22px auto 0;max-width:620px;font-size:19px;color:#aab0d6;line-height:1.6}
 .btn{display:inline-block;margin-top:36px;padding:15px 38px;border-radius:50px;background:linear-gradient(90deg,#3b4bdb,#00a8cc);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 0 30px rgba(59,75,219,.55)}
-main{max-width:1020px;margin:0 auto;padding:20px 20px 80px}
+main{max-width:1100px;margin:0 auto;padding:20px 20px 80px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:20px}
 .card{background:rgba(255,255,255,.045);border:1px solid rgba(143,162,255,.22);border-radius:18px;padding:30px}
 .card h2,.card h3{color:#fff;margin-bottom:12px}
@@ -26,62 +40,129 @@ main{max-width:1020px;margin:0 auto;padding:20px 20px 80px}
 .icon{font-size:30px;margin-bottom:14px}
 .section-title{text-align:center;font-size:32px;margin:64px 0 6px;color:#fff}
 .section-sub{text-align:center;color:#aab0d6;margin-bottom:24px}
-.dash{background:rgba(13,16,40,.92);border:1px solid rgba(0,212,255,.35);border-radius:20px;padding:26px;box-shadow:0 0 50px rgba(59,75,219,.35)}
-.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.dash{display:grid;grid-template-columns:200px 1fr;background:rgba(13,16,40,.94);border:1px solid rgba(0,212,255,.35);border-radius:20px;overflow:hidden;box-shadow:0 0 50px rgba(59,75,219,.35)}
+.side{background:rgba(255,255,255,.03);border-right:1px solid rgba(143,162,255,.16);padding:22px 14px}
+.side strong{color:#fff;display:block;padding:0 10px 16px}
+.side a{display:block;color:#aab0d6;text-decoration:none;padding:11px 12px;border-radius:10px;font-size:14px;margin-bottom:4px}
+.side a.on{background:linear-gradient(90deg,rgba(59,75,219,.55),rgba(0,168,204,.35));color:#fff}
+.dash-main{padding:24px}
+.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px}
 .dash-top strong{color:#fff;font-size:18px}
 .live{color:#2ee66b;font-size:13px;font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}
-.stat{background:rgba(255,255,255,.05);border:1px solid rgba(143,162,255,.18);border-radius:14px;padding:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:rgba(255,255,255,.05);border:1px solid rgba(143,162,255,.18);border-radius:14px;padding:16px}
 .stat small{color:#8b91b8;display:block;margin-bottom:6px}
-.stat b{color:#fff;font-size:26px}
-.stat span{color:#2ee66b;font-size:13px;display:block;margin-top:4px}
-.bars{display:flex;align-items:flex-end;gap:10px;height:150px;padding:18px;background:rgba(255,255,255,.04);border-radius:14px;margin-bottom:20px}
-.bar{flex:1;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#00d4ff,#3b4bdb)}
-.rows div{display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid rgba(143,162,255,.14);color:#c6cbe8;font-size:15px}
-.rows b{color:#fff}
-.tag{color:#ffb020;font-weight:700}
+.stat b{color:#fff;font-size:24px}
+.stat span{color:#2ee66b;font-size:12px;display:block;margin-top:4px}
+.dash-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:16px}
+.panel{background:rgba(255,255,255,.04);border:1px solid rgba(143,162,255,.15);border-radius:14px;padding:18px}
+.panel h4{color:#fff;margin-bottom:14px;font-size:15px}
+.bars{display:flex;align-items:flex-end;gap:9px;height:130px}
+.bar{flex:1;border-radius:7px 7px 0 0;background:linear-gradient(180deg,#00d4ff,#3b4bdb)}
+.donut{width:128px;height:128px;margin:4px auto 12px;border-radius:50%;background:conic-gradient(#00d4ff 0 38%,#3b4bdb 38% 66%,#8b5cf6 66% 86%,#ffb020 86% 100%);display:flex;align-items:center;justify-content:center}
+.donut i{width:74px;height:74px;border-radius:50%;background:#0d1028;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:800}
+.legend{font-size:13px;color:#aab0d6;line-height:1.9}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:10px 6px;border-bottom:1px solid rgba(143,162,255,.13);text-align:left;color:#c6cbe8}
+th{color:#8b91b8;font-size:12px;text-transform:uppercase}
+.in{color:#2ee66b;font-weight:700}.out{color:#ff7a90;font-weight:700}
+.zone{margin-bottom:13px;font-size:13px;color:#c6cbe8}
+.zone div{display:flex;justify-content:space-between;margin-bottom:5px}
+.track{height:9px;background:rgba(255,255,255,.09);border-radius:20px;overflow:hidden}
+.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#3b4bdb,#00d4ff)}
 a{color:#00d4ff}
 footer{border-top:1px solid rgba(143,162,255,.2);text-align:center;padding:36px 20px;color:#8b91b8;font-size:14px;line-height:1.9}
 footer strong{color:#fff;font-size:16px}
+@media(max-width:760px){.dash{grid-template-columns:1fr}.side{display:none}.dash-grid{grid-template-columns:1fr}.menu{gap:14px}.menu li:nth-child(1),.menu li:nth-child(3){display:none}}
 </style>
 </head>
 <body>
 <div class="glow g1"></div><div class="glow g2"></div>
 <div class="wrap">
-<header>
+<nav>
+<div class="brand"><img src="logo.jpg" alt="Algorika Control"> Algorika Control</div>
+<ul class="menu">
+<li><a href="#inicio">Inicio</a></li>
+<li class="drop"><span>Servicios ▾</span>
+<ul>
+<li><a href="#panel">📦 Sistema WMS</a></li>
+<li><a href="#servicios">✅ Checklists digitales</a></li>
+<li><a href="#panel">📊 Inventario por categoría</a></li>
+<li><a href="#servicios">🛠️ Soporte y capacitación</a></li>
+</ul></li>
+<li><a href="#panel">Panel</a></li>
+<li><a class="nav-btn" href="#contacto">Contacto</a></li>
+</ul>
+</nav>
+
+<header id="inicio">
 <img class="logo-img" src="logo.jpg" alt="Algorika Control">
 <h1>Tu almacén,<br>bajo control total</h1>
 <p>Sistema de control de almacén, inventarios en tiempo real y checklists operativos para empresas que no pueden darse el lujo de perder mercancía.</p>
 <a class="btn" href="mailto:contacto@algorikacontrol.com">Contáctanos</a>
 </header>
+
 <main>
 <div class="card">
 <h2>Qué hacemos</h2>
 <p>Algorika Control es una plataforma para empresas que necesitan controlar su almacén: entradas y salidas de mercancía, inventarios en tiempo real y checklists de verificación operativa, todo desde un solo lugar.</p>
 </div>
 
-<h2 class="section-title">Así se ve por dentro</h2>
+<h2 class="section-title" id="panel">Así se ve por dentro</h2>
 <p class="section-sub">Inventario, ventas y operación de tu almacén en una sola pantalla.</p>
+
 <div class="dash">
+<aside class="side">
+<strong>Algorika Control</strong>
+<a class="on" href="#panel">🏠 Inicio</a>
+<a href="#panel">📦 Inventario</a>
+<a href="#panel">💰 Ventas</a>
+<a href="#panel">⬇️ Entradas</a>
+<a href="#panel">⬆️ Salidas</a>
+<a href="#servicios">✅ Checklists</a>
+<a href="#panel">⚠️ Alertas</a>
+<a href="#panel">📈 Reportes</a>
+<a href="#contacto">⚙️ Configuración</a>
+</aside>
+<div class="dash-main">
 <div class="dash-top"><strong>📊 Panel de control</strong><span class="live">● EN VIVO</span></div>
 <div class="stats">
 <div class="stat"><small>Productos en inventario</small><b>12,480</b><span>▲ 4.2% esta semana</span></div>
+<div class="stat"><small>Ventas del mes</small><b>$486,200</b><span>▲ 11% vs mes pasado</span></div>
 <div class="stat"><small>Entradas hoy</small><b>326</b><span>▲ 12% vs ayer</span></div>
 <div class="stat"><small>Salidas hoy</small><b>298</b><span>▲ 8% vs ayer</span></div>
-<div class="stat"><small>Alertas de stock bajo</small><b>17</b><span style="color:#ffb020">Revisar hoy</span></div>
+<div class="stat"><small>Stock bajo</small><b>17</b><span style="color:#ffb020">Revisar hoy</span></div>
 </div>
+<div class="dash-grid">
+<div class="panel"><h4>Movimientos de la semana</h4>
 <div class="bars">
 <div class="bar" style="height:35%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:45%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:62%"></div><div class="bar" style="height:85%"></div><div class="bar" style="height:100%"></div>
+</div></div>
+<div class="panel"><h4>Inventario por categoría</h4>
+<div class="donut"><i>12.4k</i></div>
+<div class="legend">🔵 Abarrotes 38%<br>🟣 Bebidas 28%<br>🟪 Limpieza 20%<br>🟠 Otros 14%</div>
 </div>
-<div class="rows">
-<div><span>Inventario por categoría</span><b>Actualizado en tiempo real</b></div>
-<div><span>Control de ventas y salidas</span><b>Por producto y por zona</b></div>
-<div><span>Checklists operativos</span><b>98% completados hoy</b></div>
-<div><span>Productos por agotarse</span><b class="tag">17 alertas</b></div>
+</div>
+<div class="dash-grid">
+<div class="panel"><h4>Últimos movimientos</h4>
+<table>
+<tr><th>Producto</th><th>Tipo</th><th>Cantidad</th></tr>
+<tr><td>Caja refresco 600 ml</td><td class="in">Entrada</td><td>+240</td></tr>
+<tr><td>Arroz 1 kg</td><td class="out">Salida</td><td>-85</td></tr>
+<tr><td>Detergente 5 L</td><td class="in">Entrada</td><td>+60</td></tr>
+<tr><td>Aceite vegetal 1 L</td><td class="out">Salida</td><td>-120</td></tr>
+</table></div>
+<div class="panel"><h4>Ocupación por zona</h4>
+<div class="zone"><div><span>Zona A</span><b>86%</b></div><div class="track"><div class="fill" style="width:86%"></div></div></div>
+<div class="zone"><div><span>Zona B</span><b>64%</b></div><div class="track"><div class="fill" style="width:64%"></div></div></div>
+<div class="zone"><div><span>Zona C</span><b>42%</b></div><div class="track"><div class="fill" style="width:42%"></div></div></div>
+<div class="zone"><div><span>Checklists de hoy</span><b>98%</b></div><div class="track"><div class="fill" style="width:98%"></div></div></div>
+</div>
+</div>
 </div>
 </div>
 
-<h2 class="section-title">Servicios</h2>
+<h2 class="section-title" id="servicios">Servicios</h2>
 <div class="grid">
 <div class="card"><div class="icon">📦</div><h3>Sistema WMS</h3><p>Control de almacén con entradas, salidas y ubicaciones de mercancía.</p></div>
 <div class="card"><div class="icon">✅</div><h3>Checklists digitales</h3><p>Verificaciones operativas diarias, sin papel y con evidencia.</p></div>
@@ -89,11 +170,12 @@ footer strong{color:#fff;font-size:16px}
 <div class="card"><div class="icon">🛠️</div><h3>Soporte y capacitación</h3><p>Acompañamiento y entrenamiento para todo tu equipo.</p></div>
 </div>
 
-<h2 class="section-title">Contacto</h2>
+<h2 class="section-title" id="contacto">Contacto</h2>
 <div class="card" style="text-align:center;margin-top:20px">
 <p>Escríbenos a <a href="mailto:contacto@algorikacontrol.com">contacto@algorikacontrol.com</a><br>Te atendemos en horario de oficina, lunes a viernes.</p>
 </div>
 </main>
+
 <footer>
 <strong>Algorika Control</strong><br>
 Av. Josefa Ortiz de Domínguez 250 B, El Tapatío<br>
