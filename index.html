@@ -5,45 +5,101 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Algorika Control | Control de almacén e inventarios</title>
 <meta name="description" content="Algorika Control: sistema de control de almacén, inventarios y checklists operativos para empresas.">
+<link rel="icon" href="logo.jpg">
 <style>
-body{font-family:Arial,sans-serif;margin:0;color:#1a1a2e;background:#f7f8fc}
-header{background:#12122b;color:#fff;padding:60px 20px;text-align:center}
-header h1{margin:0;font-size:42px}
-header p{color:#b8bce0;font-size:18px}
-main{max-width:800px;margin:0 auto;padding:40px 20px}
-.card{background:#fff;border-radius:12px;padding:28px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-a{color:#3b4bdb}
-footer{background:#12122b;color:#b8bce0;text-align:center;padding:30px 20px;font-size:14px;line-height:1.8}
-footer strong{color:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#050510;color:#e8eaf6;overflow-x:hidden}
+.glow{position:fixed;width:600px;height:600px;border-radius:50%;filter:blur(140px);opacity:.35;z-index:0}
+.g1{background:#3b4bdb;top:-200px;left:-150px}
+.g2{background:#00d4ff;bottom:-250px;right:-150px;opacity:.22}
+.wrap{position:relative;z-index:1}
+header{text-align:center;padding:70px 20px 70px}
+.logo-img{width:300px;max-width:82%;border-radius:28px;box-shadow:0 0 60px rgba(59,75,219,.55);margin-bottom:34px}
+h1{font-size:clamp(44px,8vw,78px);font-weight:800;line-height:1.05;background:linear-gradient(90deg,#fff,#8fa2ff,#00d4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:22px auto 0;max-width:620px;font-size:19px;color:#aab0d6;line-height:1.6}
+.btn{display:inline-block;margin-top:36px;padding:15px 38px;border-radius:50px;background:linear-gradient(90deg,#3b4bdb,#00a8cc);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 0 30px rgba(59,75,219,.55)}
+main{max-width:1020px;margin:0 auto;padding:20px 20px 80px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:20px}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(143,162,255,.22);border-radius:18px;padding:30px}
+.card h2,.card h3{color:#fff;margin-bottom:12px}
+.card p{color:#aab0d6;line-height:1.65}
+.icon{font-size:30px;margin-bottom:14px}
+.section-title{text-align:center;font-size:32px;margin:64px 0 6px;color:#fff}
+.section-sub{text-align:center;color:#aab0d6;margin-bottom:24px}
+.dash{background:rgba(13,16,40,.92);border:1px solid rgba(0,212,255,.35);border-radius:20px;padding:26px;box-shadow:0 0 50px rgba(59,75,219,.35)}
+.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.dash-top strong{color:#fff;font-size:18px}
+.live{color:#2ee66b;font-size:13px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}
+.stat{background:rgba(255,255,255,.05);border:1px solid rgba(143,162,255,.18);border-radius:14px;padding:18px}
+.stat small{color:#8b91b8;display:block;margin-bottom:6px}
+.stat b{color:#fff;font-size:26px}
+.stat span{color:#2ee66b;font-size:13px;display:block;margin-top:4px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;padding:18px;background:rgba(255,255,255,.04);border-radius:14px;margin-bottom:20px}
+.bar{flex:1;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#00d4ff,#3b4bdb)}
+.rows div{display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid rgba(143,162,255,.14);color:#c6cbe8;font-size:15px}
+.rows b{color:#fff}
+.tag{color:#ffb020;font-weight:700}
+a{color:#00d4ff}
+footer{border-top:1px solid rgba(143,162,255,.2);text-align:center;padding:36px 20px;color:#8b91b8;font-size:14px;line-height:1.9}
+footer strong{color:#fff;font-size:16px}
 </style>
 </head>
 <body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<div class="wrap">
 <header>
-<h1>Algorika Control</h1>
-<p>Control de almacén, inventarios y procesos operativos</p>
+<img class="logo-img" src="logo.jpg" alt="Algorika Control">
+<h1>Tu almacén,<br>bajo control total</h1>
+<p>Sistema de control de almacén, inventarios en tiempo real y checklists operativos para empresas que no pueden darse el lujo de perder mercancía.</p>
+<a class="btn" href="mailto:contacto@algorikacontrol.com">Contáctanos</a>
 </header>
 <main>
 <div class="card">
 <h2>Qué hacemos</h2>
-<p>Algorika Control es una plataforma para empresas que necesitan controlar su almacén: entradas y salidas de mercancía, inventarios en tiempo real y checklists de verificación operativa.</p>
+<p>Algorika Control es una plataforma para empresas que necesitan controlar su almacén: entradas y salidas de mercancía, inventarios en tiempo real y checklists de verificación operativa, todo desde un solo lugar.</p>
 </div>
-<div class="card">
-<h2>Servicios</h2>
-<p>• Sistema WMS de control de almacén<br>
-• Checklists operativos digitales<br>
-• Control y auditoría de inventarios<br>
-• Soporte y capacitación para tu equipo</p>
+
+<h2 class="section-title">Así se ve por dentro</h2>
+<p class="section-sub">Inventario, ventas y operación de tu almacén en una sola pantalla.</p>
+<div class="dash">
+<div class="dash-top"><strong>📊 Panel de control</strong><span class="live">● EN VIVO</span></div>
+<div class="stats">
+<div class="stat"><small>Productos en inventario</small><b>12,480</b><span>▲ 4.2% esta semana</span></div>
+<div class="stat"><small>Entradas hoy</small><b>326</b><span>▲ 12% vs ayer</span></div>
+<div class="stat"><small>Salidas hoy</small><b>298</b><span>▲ 8% vs ayer</span></div>
+<div class="stat"><small>Alertas de stock bajo</small><b>17</b><span style="color:#ffb020">Revisar hoy</span></div>
 </div>
-<div class="card">
-<h2>Contacto</h2>
-<p>Escríbenos a <a href="mailto:contacto@algorikacontrol.com">contacto@algorikacontrol.com</a> y te atendemos en horario de oficina, lunes a viernes.</p>
+<div class="bars">
+<div class="bar" style="height:35%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:45%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:62%"></div><div class="bar" style="height:85%"></div><div class="bar" style="height:100%"></div>
+</div>
+<div class="rows">
+<div><span>Inventario por categoría</span><b>Actualizado en tiempo real</b></div>
+<div><span>Control de ventas y salidas</span><b>Por producto y por zona</b></div>
+<div><span>Checklists operativos</span><b>98% completados hoy</b></div>
+<div><span>Productos por agotarse</span><b class="tag">17 alertas</b></div>
+</div>
+</div>
+
+<h2 class="section-title">Servicios</h2>
+<div class="grid">
+<div class="card"><div class="icon">📦</div><h3>Sistema WMS</h3><p>Control de almacén con entradas, salidas y ubicaciones de mercancía.</p></div>
+<div class="card"><div class="icon">✅</div><h3>Checklists digitales</h3><p>Verificaciones operativas diarias, sin papel y con evidencia.</p></div>
+<div class="card"><div class="icon">📊</div><h3>Auditoría de inventarios</h3><p>Conteos y control de existencias en tiempo real.</p></div>
+<div class="card"><div class="icon">🛠️</div><h3>Soporte y capacitación</h3><p>Acompañamiento y entrenamiento para todo tu equipo.</p></div>
+</div>
+
+<h2 class="section-title">Contacto</h2>
+<div class="card" style="text-align:center;margin-top:20px">
+<p>Escríbenos a <a href="mailto:contacto@algorikacontrol.com">contacto@algorikacontrol.com</a><br>Te atendemos en horario de oficina, lunes a viernes.</p>
 </div>
 </main>
 <footer>
 <strong>Algorika Control</strong><br>
-Av. Josefa Ortiz de Dominguez 250B, El Tapatío<br>
+Av. Josefa Ortiz de Domínguez 250 B, El Tapatío<br>
 San Pedro Tlaquepaque, Jalisco, C.P. 45588, México<br>
 contacto@algorikacontrol.com
 </footer>
+</div>
 </body>
 </html>
